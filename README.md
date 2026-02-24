@@ -31,48 +31,6 @@ webapp/
     └── report_gen.py        # Text/PDF report builder
 ```
 
-## API Endpoints
-
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | `/` | Serves the web app |
-| POST | `/api/analyze` | Run cycle analysis, returns JSON + base64 charts |
-| POST | `/api/report/text` | Download plain-text report |
-
-## Deployment Options
-
-### Option 1 — Railway (easiest)
-1. Create a `Procfile`:
-   ```
-   web: uvicorn app:app --host 0.0.0.0 --port $PORT
-   ```
-2. Push to GitHub, connect to Railway, deploy.
-
-### Option 2 — Render
-1. New Web Service → connect GitHub repo
-2. Build command: `pip install -r requirements.txt`
-3. Start command: `uvicorn app:app --host 0.0.0.0 --port $PORT`
-
-### Option 3 — Fly.io
-```bash
-fly launch
-fly deploy
-```
-
-### Option 4 — Docker
-```dockerfile
-FROM python:3.11-slim
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
-COPY . .
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
-```
-
-### Option 5 — Heroku
-```
-Procfile: web: uvicorn app:app --host 0.0.0.0 --port $PORT
-```
 
 ## Features
 
